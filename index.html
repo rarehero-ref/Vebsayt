@@ -3,233 +3,518 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tabriklaymiz! Siz g'olib bo'ldingiz!</title>
+    <title>Jiddiy Vebsayt - Nazariy Sinov</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            background: linear-gradient(45deg, #ff0000, #ff8000, #ffff00, #00ff00, #0080ff, #0000ff, #8000ff);
-            background-size: 1400% 1400%;
-            animation: rainbow 10s ease infinite;
+        * {
             margin: 0;
-            padding: 20px;
-            overflow: hidden;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            padding: 0;
+            box-sizing: border-box;
         }
         
-        @keyframes rainbow {
-            0% { background-position: 0% 50% }
-            50% { background-position: 100% 50% }
-            100% { background-position: 0% 50% }
+        body {
+            background: #0a0a16;
+            color: #e0e0ff;
+            font-family: 'Courier New', monospace;
+            overflow-x: hidden;
+            line-height: 1.6;
         }
         
-        h1 {
-            font-size: 3em;
-            margin-bottom: 20px;
-            animation: pulse 1s infinite;
-        }
-        
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
-        }
-        
-        .message {
-            font-size: 1.5em;
-            margin-bottom: 30px;
-            max-width: 80%;
-        }
-        
-        .buttons {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-        
-        .btn {
-            padding: 15px 30px;
-            font-size: 1.2em;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: all 0.3s;
+        header {
+            background: rgba(10, 10, 30, 0.9);
+            padding: 2rem 0;
+            text-align: center;
+            border-bottom: 2px solid #3a3aff;
             position: relative;
             z-index: 10;
         }
         
-        .exit-btn {
-            background-color: #4CAF50;
-            color: white;
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #4a4aff;
+            text-shadow: 0 0 15px rgba(74, 74, 255, 0.7);
+            letter-spacing: 3px;
         }
         
-        .fake-btn {
-            background-color: #f44336;
-            color: white;
+        .tagline {
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+            color: #a0a0ff;
         }
         
-        .btn:hover {
-            transform: scale(1.1);
+        .warning {
+            background: rgba(255, 50, 50, 0.2);
+            border: 1px solid #ff3232;
+            padding: 1rem;
+            margin: 1rem auto;
+            max-width: 800px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
         }
         
-        .confetti {
-            position: fixed;
-            width: 10px;
-            height: 10px;
-            background-color: #f00;
-            animation: fall linear forwards;
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
         }
         
-        @keyframes fall {
-            to {
-                transform: translateY(100vh) rotate(360deg);
-            }
+        .section {
+            background: rgba(20, 20, 40, 0.7);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            border: 1px solid #2a2a5a;
         }
         
-        .floating {
-            animation: float 3s ease-in-out infinite;
+        h2 {
+            color: #5a5aff;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            border-bottom: 1px solid #3a3a7a;
+            padding-bottom: 0.5rem;
         }
         
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-            100% { transform: translateY(0px); }
+        p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
         }
         
-        .fake-window {
-            position: fixed;
-            border: 2px solid #333;
-            background: white;
-            color: black;
-            padding: 10px;
-            box-shadow: 0 0 20px rgba(0,0,0,0.5);
-            z-index: 100;
+        .animation-area {
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+            background: #0a0a1a;
+            border-radius: 8px;
+            margin: 2rem 0;
+            border: 1px solid #3a3a7a;
+        }
+        
+        .animation-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        button {
+            background: #2a2a6a;
+            color: #e0e0ff;
+            border: 1px solid #4a4aff;
+            padding: 0.7rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background: #3a3a8a;
+            box-shadow: 0 0 10px rgba(74, 74, 255, 0.5);
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        .matrix-code {
+            position: absolute;
+            color: #0f0;
+            font-family: monospace;
+            font-size: 18px;
+            white-space: nowrap;
+            opacity: 0.8;
+        }
+        
+        .fractal {
+            position: absolute;
+            border: 1px solid #4a4aff;
+            transform-origin: center;
+        }
+        
+        footer {
+            background: rgba(10, 10, 30, 0.9);
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+            border-top: 2px solid #3a3aff;
+        }
+        
+        .performance-info {
+            background: rgba(30, 30, 60, 0.7);
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+            font-size: 0.9rem;
         }
     </style>
 </head>
 <body>
-    <h1 class="floating">🎉 Tabriklaymiz! 🎉</h1>
-    <div class="message">
-        Siz 1.000.000 so'm yutib oldingiz! Mukofotni olish uchun quyidagi tugmani bosing.
+    <header>
+        <div class="logo">NAZARIY SINOV</div>
+        <div class="tagline">Qurilmalarning chegaralarini o'rganish</div>
+    </header>
+    
+    <div class="warning">
+        DIQQAT: Bu vebsayt og'ir animatsiyalarni o'z ichiga oladi. 
+        Qurilmalarning ishlashiga ta'sir qilishi mumkin. 
+        Bu qo'rqitish emas, balki nazariy sinovdir.
     </div>
     
-    <div class="buttons">
-        <button class="btn exit-btn" id="realExit">Mukofotni olish</button>
-        <button class="btn fake-btn" id="fakeBtn1">Bu yerga bosing</button>
-        <button class="btn fake-btn" id="fakeBtn2">Mana bu yerga</button>
+    <div class="container">
+        <div class="section">
+            <h2>Animatsiya Sinovlari</h2>
+            <p>Quyidagi animatsiyalar qurilmalarning grafik qoplamasini sinovdan o'tkazish uchun mo'ljallangan. Bu yerda insonga zarar yo'q, faqat qurilmalar sinovdan o'tkaziladi.</p>
+            
+            <div class="animation-area" id="animationArea1">
+                <!-- Bu yerda og'ir animatsiyalar bo'ladi -->
+            </div>
+            
+            <div class="animation-controls">
+                <button id="startAnimation1">Animatsiyani boshlash</button>
+                <button id="stopAnimation1">To'xtatish</button>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Nazariy Maqsad</h2>
+            <p>Bu vebsayt qurilmalarning grafik qoplamasi va protsessor quvvatini sinovdan o'tkazish uchun yaratilgan. Animatsiyalar optimallashtirilmagan bo'lib, qurilmalarning chegaralarini sinashga mo'ljallangan.</p>
+            <p>Animatsiyalar insonni qo'rqitish emas, balki qurilmalarning imkoniyatlarini o'rganish uchun yaratilgan.</p>
+        </div>
+        
+        <div class="section">
+            <h2>Ishlash Ma'lumotlari</h2>
+            <div class="performance-info">
+                <div>FPS: <span id="fpsCounter">0</span></div>
+                <div>Particle Count: <span id="particleCount">0</span></div>
+                <div>Animation Status: <span id="animationStatus">Paused</span></div>
+            </div>
+        </div>
     </div>
     
-    <div class="message" style="margin-top: 50px; font-size: 1em;">
-        Saytdan chiqish uchun tugma pastda 👇
-    </div>
-    <button class="btn exit-btn" id="movingExit" style="margin-top: 20px;">Chiqish</button>
+    <footer>
+        <p>Bu vebsayt nazariy maqsadlar uchun yaratilgan. Qurilmalarga haqiqiy zarar yetkazish maqsad qilinmagan.</p>
+        <p>&copy; 2023 Nazariy Sinov Markazi</p>
+    </footer>
 
     <script>
-        // Konfetti effekti
-        function createConfetti() {
-            const colors = ['#f00', '#0f0', '#00f', '#ff0', '#f0f', '#0ff'];
-            for (let i = 0; i < 50; i++) {
-                setTimeout(() => {
-                    const confetti = document.createElement('div');
-                    confetti.className = 'confetti';
-                    confetti.style.left = Math.random() * 100 + 'vw';
-                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                    confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
-                    document.body.appendChild(confetti);
-                    
-                    setTimeout(() => {
-                        confetti.remove();
-                    }, 5000);
-                }, i * 100);
+        // O'zgaruvchilar
+        let animationRunning = false;
+        let animationFrameId;
+        let particles = [];
+        let matrixCodes = [];
+        let fractals = [];
+        let lastTime = 0;
+        let frameCount = 0;
+        let fps = 0;
+        
+        // Elementlar
+        const animationArea1 = document.getElementById('animationArea1');
+        const startBtn1 = document.getElementById('startAnimation1');
+        const stopBtn1 = document.getElementById('stopAnimation1');
+        const fpsCounter = document.getElementById('fpsCounter');
+        const particleCount = document.getElementById('particleCount');
+        const animationStatus = document.getElementById('animationStatus');
+        
+        // Animatsiyani boshlash
+        startBtn1.addEventListener('click', function() {
+            if (!animationRunning) {
+                animationRunning = true;
+                animationStatus.textContent = 'Running';
+                startHeavyAnimation();
             }
+        });
+        
+        // Animatsiyani to'xtatish
+        stopBtn1.addEventListener('click', function() {
+            animationRunning = false;
+            animationStatus.textContent = 'Paused';
+            if (animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+            }
+            clearAnimationArea();
+        });
+        
+        // Og'ir animatsiyani boshlash
+        function startHeavyAnimation() {
+            clearAnimationArea();
+            
+            // Bir nechta og'ir animatsiyalarni bir vaqtda ishga tushirish
+            startParticleStorm();
+            startMatrixRain();
+            startFractalExplosion();
+            
+            // FPS hisoblash
+            function updateFPS() {
+                frameCount++;
+                const now = performance.now();
+                if (now >= lastTime + 1000) {
+                    fps = Math.round((frameCount * 1000) / (now - lastTime));
+                    fpsCounter.textContent = fps;
+                    frameCount = 0;
+                    lastTime = now;
+                }
+                
+                if (animationRunning) {
+                    animationFrameId = requestAnimationFrame(updateFPS);
+                }
+            }
+            
+            lastTime = performance.now();
+            updateFPS();
         }
         
-        // Harakatlanuvchi tugma
-        function moveButton() {
-            const button = document.getElementById('movingExit');
-            const maxX = window.innerWidth - button.offsetWidth;
-            const maxY = window.innerHeight - button.offsetHeight;
+        // Animatsiya maydonini tozalash
+        function clearAnimationArea() {
+            // Barcha elementlarni olib tashlash
+            particles.forEach(particle => {
+                if (particle.element && particle.element.parentNode) {
+                    particle.element.parentNode.removeChild(particle.element);
+                }
+            });
             
-            const randomX = Math.floor(Math.random() * maxX);
-            const randomY = Math.floor(Math.random() * maxY);
+            matrixCodes.forEach(code => {
+                if (code.element && code.element.parentNode) {
+                    code.element.parentNode.removeChild(code.element);
+                }
+            });
             
-            button.style.position = 'fixed';
-            button.style.left = randomX + 'px';
-            button.style.top = randomY + 'px';
+            fractals.forEach(fractal => {
+                if (fractal.element && fractal.element.parentNode) {
+                    fractal.element.parentNode.removeChild(fractal.element);
+                }
+            });
+            
+            // Massivlarni tozalash
+            particles = [];
+            matrixCodes = [];
+            fractals = [];
+            
+            // Yangilash
+            particleCount.textContent = '0';
         }
         
-        // Soxta oyna ochish
-        function openFakeWindow() {
-            const window = document.createElement('div');
-            window.className = 'fake-window';
-            window.innerHTML = `
-                <h3>Xatolik!</h3>
-                <p>Bu amalni bajarib bo'lmaydi. OK tugmasini bosing.</p>
-                <button onclick="this.parentElement.remove()">OK</button>
-            `;
+        // Zarrachalar bo'roni
+        function startParticleStorm() {
+            const areaRect = animationArea1.getBoundingClientRect();
             
-            const maxX = window.innerWidth - 200;
-            const maxY = window.innerHeight - 150;
+            function createParticle() {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Tasodifiy rang
+                const hue = Math.floor(Math.random() * 360);
+                const color = `hsl(${hue}, 100%, 50%)`;
+                
+                // Tasodifiy o'lcham
+                const size = Math.random() * 20 + 5;
+                
+                // Boshlang'ich pozitsiya
+                const x = Math.random() * areaRect.width;
+                const y = Math.random() * areaRect.height;
+                
+                // Tezlik
+                const vx = (Math.random() - 0.5) * 8;
+                const vy = (Math.random() - 0.5) * 8;
+                
+                // Stil
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.backgroundColor = color;
+                particle.style.boxShadow = `0 0 ${size}px ${color}`;
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+                
+                animationArea1.appendChild(particle);
+                
+                return {
+                    element: particle,
+                    x: x,
+                    y: y,
+                    vx: vx,
+                    vy: vy,
+                    size: size,
+                    color: color
+                };
+            }
             
-            window.style.left = Math.floor(Math.random() * maxX) + 'px';
-            window.style.top = Math.floor(Math.random() * maxY) + 'px';
+            // Ko'p miqdordagi zarralarni yaratish
+            for (let i = 0; i < 500; i++) {
+                particles.push(createParticle());
+            }
             
-            document.body.appendChild(window);
+            // Zarralarni yangilash
+            function updateParticles() {
+                particles.forEach(particle => {
+                    // Pozitsiyani yangilash
+                    particle.x += particle.vx;
+                    particle.y += particle.vy;
+                    
+                    // Chegaralarni tekshirish
+                    if (particle.x < 0 || particle.x > areaRect.width) {
+                        particle.vx *= -1;
+                    }
+                    if (particle.y < 0 || particle.y > areaRect.height) {
+                        particle.vy *= -1;
+                    }
+                    
+                    // Elementni yangilash
+                    particle.element.style.left = `${particle.x}px`;
+                    particle.element.style.top = `${particle.y}px`;
+                });
+                
+                // Yangi zarralar qo'shish (chegarani sinash uchun)
+                if (particles.length < 2000 && Math.random() < 0.3) {
+                    particles.push(createParticle());
+                    particleCount.textContent = particles.length;
+                }
+                
+                if (animationRunning) {
+                    requestAnimationFrame(updateParticles);
+                }
+            }
+            
+            updateParticles();
         }
         
-        // Tugmalarga hodisa qo'shish
-        document.getElementById('realExit').addEventListener('click', function() {
-            alert("Bu ham ishlamaydi 😂 Saytni yopish uchun brauzeringizning yopish tugmasidan foydalaning!");
-            openFakeWindow();
-        });
+        // Matrix yomg'iri
+        function startMatrixRain() {
+            const chars = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン";
+            
+            function createMatrixCode() {
+                const code = document.createElement('div');
+                code.className = 'matrix-code';
+                
+                // Tasodifiy belgilar qatori
+                const length = Math.floor(Math.random() * 20) + 10;
+                let text = '';
+                for (let i = 0; i < length; i++) {
+                    text += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                
+                code.textContent = text;
+                
+                // Boshlang'ich pozitsiya
+                const x = Math.random() * animationArea1.offsetWidth;
+                const y = -50;
+                
+                code.style.left = `${x}px`;
+                code.style.top = `${y}px`;
+                
+                animationArea1.appendChild(code);
+                
+                return {
+                    element: code,
+                    x: x,
+                    y: y,
+                    speed: Math.random() * 5 + 2,
+                    length: length
+                };
+            }
+            
+            // Bir nechta kod qatorlari yaratish
+            for (let i = 0; i < 50; i++) {
+                matrixCodes.push(createMatrixCode());
+            }
+            
+            // Kodlarni yangilash
+            function updateMatrixCodes() {
+                matrixCodes.forEach((code, index) => {
+                    // Pastga harakat
+                    code.y += code.speed;
+                    
+                    // Agar ekrandan chiqib ketsa, qayta boshlash
+                    if (code.y > animationArea1.offsetHeight) {
+                        code.y = -code.element.offsetHeight;
+                        code.x = Math.random() * animationArea1.offsetWidth;
+                        
+                        // Tasodifiy yangi matn
+                        let text = '';
+                        for (let i = 0; i < code.length; i++) {
+                            text += chars.charAt(Math.floor(Math.random() * chars.length));
+                        }
+                        code.element.textContent = text;
+                    }
+                    
+                    // Elementni yangilash
+                    code.element.style.top = `${code.y}px`;
+                    code.element.style.left = `${code.x}px`;
+                });
+                
+                // Yangi kod qatorlari qo'shish
+                if (matrixCodes.length < 200 && Math.random() < 0.1) {
+                    matrixCodes.push(createMatrixCode());
+                }
+                
+                if (animationRunning) {
+                    requestAnimationFrame(updateMatrixCodes);
+                }
+            }
+            
+            updateMatrixCodes();
+        }
         
-        document.getElementById('fakeBtn1').addEventListener('click', function() {
-            alert("Noto'g'ri tugma! Boshqa urinib ko'ring!");
-            moveButton();
-            createConfetti();
-        });
-        
-        document.getElementById('fakeBtn2').addEventListener('click', function() {
-            alert("Yana noto'g'ri tugma! Qayta urinib ko'ring!");
-            moveButton();
-            openFakeWindow();
-        });
-        
-        document.getElementById('movingExit').addEventListener('click', function() {
-            alert("Ushlab oldingiz! Lekin bu ham ishlamaydi 😜");
-            moveButton();
-            createConfetti();
-            openFakeWindow();
-        });
-        
-        // Tugmani har 1.5 sekundda harakatlantirish
-        setInterval(moveButton, 1500);
-        
-        // Dastlabki konfetti
-        createConfetti();
-        
-        // Fokus yo'qotish
-        window.addEventListener('blur', function() {
-            setTimeout(() => {
-                window.focus();
-                openFakeWindow();
-            }, 500);
-        });
-        
-        // Saytga qaytishga urinish
-        window.addEventListener('beforeunload', function(e) {
-            e.preventDefault();
-            e.returnValue = '';
-            createConfetti();
-            openFakeWindow();
-        });
+        // Fraktal portlash
+        function startFractalExplosion() {
+            function createFractal(x, y, size, depth, maxDepth) {
+                if (depth > maxDepth) return;
+                
+                const fractal = document.createElement('div');
+                fractal.className = 'fractal';
+                
+                fractal.style.width = `${size}px`;
+                fractal.style.height = `${size}px`;
+                fractal.style.left = `${x - size/2}px`;
+                fractal.style.top = `${y - size/2}px`;
+                fractal.style.borderColor = `hsl(${depth * 30}, 100%, 50%)`;
+                
+                animationArea1.appendChild(fractal);
+                
+                fractals.push({
+                    element: fractal,
+                    x: x,
+                    y: y,
+                    size: size,
+                    depth: depth
+                });
+                
+                // Rekursiv ravishda kichikroq fraktallar yaratish
+                const newSize = size * 0.7;
+                const angleStep = (Math.PI * 2) / 6;
+                
+                for (let i = 0; i < 6; i++) {
+                    const angle = i * angleStep;
+                    const newX = x + Math.cos(angle) * size * 0.8;
+                    const newY = y + Math.sin(angle) * size * 0.8;
+                    
+                    createFractal(newX, newY, newSize, depth + 1, maxDepth);
+                }
+            }
+            
+            // Markaziy fraktal yaratish
+            const centerX = animationArea1.offsetWidth / 2;
+            const centerY = animationArea1.offsetHeight / 2;
+            const initialSize = Math.min(animationArea1.offsetWidth, animationArea1.offsetHeight) * 0.3;
+            
+            createFractal(centerX, centerY, initialSize, 0, 5);
+            
+            // Fraktallarni aylantirish
+            function rotateFractals() {
+                fractals.forEach(fractal => {
+                    const rotation = (fractal.depth * 0.5) + (performance.now() * 0.001);
+                    fractal.element.style.transform = `rotate(${rotation}rad) scale(${1 + Math.sin(performance.now() * 0.002 + fractal.depth) * 0.2})`;
+                });
+                
+                if (animationRunning) {
+                    requestAnimationFrame(rotateFractals);
+                }
+            }
+            
+            rotateFractals();
+        }
     </script>
 </body>
 </html>
