@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabriklaymiz! Siz g'olib bo'ldingiz!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(45deg, #ff0000, #ff8000, #ffff00, #00ff00, #0080ff, #0000ff, #8000ff);
+            background-size: 1400% 1400%;
+            animation: rainbow 10s ease infinite;
+            margin: 0;
+            padding: 20px;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        @keyframes rainbow {
+            0% { background-position: 0% 50% }
+            50% { background-position: 100% 50% }
+            100% { background-position: 0% 50% }
+        }
+        
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .message {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            max-width: 80%;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .exit-btn {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .fake-btn {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            animation: fall linear forwards;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .fake-window {
+            position: fixed;
+            border: 2px solid #333;
+            background: white;
+            color: black;
+            padding: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="floating">🎉 Tabriklaymiz! 🎉</h1>
+    <div class="message">
+        Siz 1.000.000 so'm yutib oldingiz! Mukofotni olish uchun quyidagi tugmani bosing.
+    </div>
+    
+    <div class="buttons">
+        <button class="btn exit-btn" id="realExit">Mukofotni olish</button>
+        <button class="btn fake-btn" id="fakeBtn1">Bu yerga bosing</button>
+        <button class="btn fake-btn" id="fakeBtn2">Mana bu yerga</button>
+    </div>
+    
+    <div class="message" style="margin-top: 50px; font-size: 1em;">
+        Saytdan chiqish uchun tugma pastda 👇
+    </div>
+    <button class="btn exit-btn" id="movingExit" style="margin-top: 20px;">Chiqish</button>
+
+    <script>
+        // Konfetti effekti
+        function createConfetti() {
+            const colors = ['#f00', '#0f0', '#00f', '#ff0', '#f0f', '#0ff'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 5000);
+                }, i * 100);
+            }
+        }
+        
+        // Harakatlanuvchi tugma
+        function moveButton() {
+            const button = document.getElementById('movingExit');
+            const maxX = window.innerWidth - button.offsetWidth;
+            const maxY = window.innerHeight - button.offsetHeight;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            button.style.position = 'fixed';
+            button.style.left = randomX + 'px';
+            button.style.top = randomY + 'px';
+        }
+        
+        // Soxta oyna ochish
+        function openFakeWindow() {
+            const window = document.createElement('div');
+            window.className = 'fake-window';
+            window.innerHTML = `
+                <h3>Xatolik!</h3>
+                <p>Bu amalni bajarib bo'lmaydi. OK tugmasini bosing.</p>
+                <button onclick="this.parentElement.remove()">OK</button>
+            `;
+            
+            const maxX = window.innerWidth - 200;
+            const maxY = window.innerHeight - 150;
+            
+            window.style.left = Math.floor(Math.random() * maxX) + 'px';
+            window.style.top = Math.floor(Math.random() * maxY) + 'px';
+            
+            document.body.appendChild(window);
+        }
+        
+        // Tugmalarga hodisa qo'shish
+        document.getElementById('realExit').addEventListener('click', function() {
+            alert("Bu ham ishlamaydi 😂 Saytni yopish uchun brauzeringizning yopish tugmasidan foydalaning!");
+            openFakeWindow();
+        });
+        
+        document.getElementById('fakeBtn1').addEventListener('click', function() {
+            alert("Noto'g'ri tugma! Boshqa urinib ko'ring!");
+            moveButton();
+            createConfetti();
+        });
+        
+        document.getElementById('fakeBtn2').addEventListener('click', function() {
+            alert("Yana noto'g'ri tugma! Qayta urinib ko'ring!");
+            moveButton();
+            openFakeWindow();
+        });
+        
+        document.getElementById('movingExit').addEventListener('click', function() {
+            alert("Ushlab oldingiz! Lekin bu ham ishlamaydi 😜");
+            moveButton();
+            createConfetti();
+            openFakeWindow();
+        });
+        
+        // Tugmani har 1.5 sekundda harakatlantirish
+        setInterval(moveButton, 1500);
+        
+        // Dastlabki konfetti
+        createConfetti();
+        
+        // Fokus yo'qotish
+        window.addEventListener('blur', function() {
+            setTimeout(() => {
+                window.focus();
+                openFakeWindow();
+            }, 500);
+        });
+        
+        // Saytga qaytishga urinish
+        window.addEventListener('beforeunload', function(e) {
+            e.preventDefault();
+            e.returnValue = '';
+            createConfetti();
+            openFakeWindow();
+        });
+    </script>
+</body>
+</html>
